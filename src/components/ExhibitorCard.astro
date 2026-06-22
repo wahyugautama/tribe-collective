@@ -1,0 +1,6 @@
+---
+import type { Exhibitor } from '../data/exhibitors';
+interface Props { exhibitor: Exhibitor; }
+const { exhibitor } = Astro.props;
+---
+<article class="card"><div class="media" style={`--tone:${exhibitor.color}`}><span class="media-label tag">{exhibitor.discipline}</span></div><div class="card-body"><div class="card-meta"><span>{exhibitor.district}</span><span>{exhibitor.venueType}</span></div><h3 class="card-title">{exhibitor.name}</h3><p class="card-copy">{exhibitor.description}</p></div></article>

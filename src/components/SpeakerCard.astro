@@ -1,0 +1,6 @@
+---
+import type { Speaker } from '../data/speakers';
+interface Props { speaker: Speaker; }
+const { speaker } = Astro.props;
+---
+<article class="card"><div class="media portrait" style={`--tone:${speaker.color}`}></div><div class="card-body"><h3 class="card-title">{speaker.name}</h3><p class="card-copy">{speaker.role} · {speaker.studio}</p></div></article>

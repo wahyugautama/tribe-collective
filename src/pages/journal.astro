@@ -1,0 +1,4 @@
+---
+import Layout from '../layouts/Layout.astro'; import Hero from '../components/Hero.astro'; import FilterBar from '../components/FilterBar.astro'; import ArticleCard from '../components/ArticleCard.astro'; import SectionHeader from '../components/SectionHeader.astro'; import { articles } from '../data/articles';
+---
+<Layout title="Journal — Tribe Collective"><Hero eyebrow="Stories from the community" title="Journal" description="Studio visits, city guides, interviews, and ideas from the people shaping creative culture." index="06" /><FilterBar filters={['Ideas','Studio visits','City guides','Materials']} /><section class="section section-dark"><div class="container"><SectionHeader eyebrow="Cover story" title="Room for the unfinished" /><ArticleCard article={articles[0]} featured={true} /></div></section><section class="section"><div class="container grid grid-3">{articles.slice(1).map(article => <ArticleCard article={article} />)}</div></section></Layout>

@@ -1,0 +1,10 @@
+---
+interface Props { eyebrow?: string; title: string; description: string; index?: string; }
+const { eyebrow = 'Tribe Collective', title, description, index } = Astro.props;
+---
+<section class="page-hero">
+  <div class="container page-hero-grid">
+    <div><span class="eyebrow">{eyebrow}</span><h1 class="display">{title}</h1><p class="lead">{description}</p></div>
+    {index && <div class="page-index" aria-hidden="true">{index}</div>}
+  </div>
+</section>

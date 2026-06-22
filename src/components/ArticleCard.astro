@@ -1,0 +1,6 @@
+---
+import type { Article } from '../data/articles';
+interface Props { article: Article; featured?: boolean; }
+const { article, featured = false } = Astro.props;
+---
+<article class:list={['card', featured && 'card-featured']}><div class="media" style={`--tone:${article.color}`}><span class="media-label tag">{article.category}</span></div><div class="card-body"><div class="card-meta"><span>{article.date}</span><span>{article.readTime}</span></div><h3 class="card-title">{article.title}</h3><p class="card-copy">{article.excerpt}</p></div></article>

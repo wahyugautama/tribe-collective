@@ -1,0 +1,32 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import EventCard from '../components/EventCard.astro';
+import ExhibitorCard from '../components/ExhibitorCard.astro';
+import DistrictCard from '../components/DistrictCard.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import NewsletterSignup from '../components/NewsletterSignup.astro';
+import { events } from '../data/events';
+import { exhibitors } from '../data/exhibitors';
+import { districts } from '../data/districts';
+import { articles } from '../data/articles';
+import { partners } from '../data/partners';
+---
+<Layout>
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div><span class="eyebrow">12–20 October · Across the city</span><h1 class="display">Ideas live here.</h1><p class="lead">Nine days of exhibitions, open studios, talks, workshops, and unexpected encounters—made by the city’s creative community.</p></div>
+        <div class="hero-meta"><div class="hero-meta-line"><span>100+ events</span><span>6 districts</span></div><div class="hero-meta-line"><span>One shared city</span><span>2026 edition</span></div><div style="margin-top:1.5rem"><a class="button" href="/programme">Explore programme ↗</a></div></div>
+      </div>
+      <div class="hero-art"><span class="hero-art-word">Tribe</span></div>
+    </div>
+  </section>
+  <section class="section"><div class="container intro-grid"><div><span class="eyebrow">Our city, collectively</span><div class="intro-stat">09</div><p>Days of culture in motion.</p></div><div><p class="intro-content">Tribe Collective brings designers, artists, makers, studios, galleries, brands, and neighbours together to see the city differently—and imagine what it might become.</p><a class="text-link" href="/about">Discover our story ↗</a></div></div></section>
+  <section class="section section-dark"><div class="container"><SectionHeader eyebrow="Don't miss" title="Featured events" copy="A first look at the exhibitions, installations, and gatherings defining this year’s programme." href="/programme" /> <div class="grid grid-3">{events.slice(0,5).map((event, i) => <EventCard event={event} featured={i === 0} />)}</div></div></section>
+  <section class="section"><div class="container"><SectionHeader eyebrow="Meet the makers" title="Featured exhibitors" href="/exhibitors" /><div class="grid grid-3">{exhibitors.slice(0,3).map(exhibitor => <ExhibitorCard exhibitor={exhibitor} />)}</div></div></section>
+  <section class="section section-green"><div class="container"><SectionHeader eyebrow="Explore the city" title="Six creative districts" copy="Follow the programme across distinct neighbourhoods, each with its own people, places, and energy." href="/districts" /><div class="grid grid-3">{districts.slice(0,3).map(district => <DistrictCard district={district} />)}</div></div></section>
+  <section class="section"><div class="container"><SectionHeader eyebrow="Stories & perspectives" title="From the journal" href="/journal" /><div class="grid grid-3">{articles.slice(0,3).map((article, i) => <ArticleCard article={article} featured={i === 0} />)}</div></div></section>
+  <section class="partner-strip"><div class="container partner-row"><span class="eyebrow" style="margin:0">With support from</span>{partners.slice(0,6).map(partner => <span class="partner-name">{partner.name}</span>)}</div></section>
+  <NewsletterSignup />
+</Layout>

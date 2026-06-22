@@ -1,0 +1,5 @@
+---
+interface Props { title: string; copy: string; label: string; href: string; }
+const { title, copy, label, href } = Astro.props;
+---
+<section class="cta-section"><div class="container cta-grid"><div><h2 class="cta-title">{title}</h2><p class="cta-copy">{copy}</p></div><a class="button button-light" href={href}>{label} ↗</a></div></section>

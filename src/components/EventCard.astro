@@ -1,0 +1,9 @@
+---
+import type { Event } from '../data/events';
+interface Props { event: Event; featured?: boolean; }
+const { event, featured = false } = Astro.props;
+---
+<article class:list={['card', featured && 'card-featured']}>
+  <div class="media" style={`--tone:${event.color}`}><span class="media-label tag">{event.category}</span></div>
+  <div class="card-body"><div class="card-meta"><span>{event.date} · {event.time}</span><span>{event.district}</span></div><h3 class="card-title">{event.title}</h3><p class="card-copy">{event.location}</p></div>
+</article>

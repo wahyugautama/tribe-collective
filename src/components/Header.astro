@@ -1,0 +1,31 @@
+---
+const links = [
+  ['Programme', '/programme'], ['Exhibitors', '/exhibitors'], ['Districts', '/districts'],
+  ['Venues', '/venues'], ['Talks & Workshops', '/talks-workshops'], ['Journal', '/journal'],
+  ['Visit', '/visit'], ['About', '/about'], ['Partners', '/partners'], ['Contact', '/contact'],
+];
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+
+<header class="site-header">
+  <nav class="site-nav" aria-label="Main navigation">
+    <a class="nav-logo" href="/" aria-label="Tribe Collective home">Tribe<br /><span>Collective</span></a>
+    <div class="nav-links" id="nav-links">
+      {links.map(([label, href]) => <a class="nav-link" href={href} aria-current={path === href ? 'page' : undefined}>{label}</a>)}
+    </div>
+    <a class="nav-ticket" href="/visit">Plan your visit ↗</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+  </nav>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+  const links = document.querySelector('.nav-links');
+  toggle?.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!open));
+    toggle.textContent = open ? 'Menu' : 'Close';
+    links?.classList.toggle('is-open', !open);
+    document.body.classList.toggle('menu-open', !open);
+  });
+</script>

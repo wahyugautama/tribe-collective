@@ -1,0 +1,5 @@
+---
+interface Props { filters: string[]; }
+const { filters } = Astro.props;
+---
+<div class="filter-wrap"><div class="container filter-bar" aria-label="Content filters"><button class="filter-button" type="button">All</button>{filters.map(filter => <button class="filter-button" type="button">{filter} +</button>)}</div></div>
