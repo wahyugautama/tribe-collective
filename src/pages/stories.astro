@@ -1,0 +1,44 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import FilterBar from '../components/FilterBar.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import NewsletterSignup from '../components/NewsletterSignup.astro';
+import { articles } from '../data/articles';
+
+const categories = ['Interviews', 'Guides', 'Festival Notes', 'Recaps'];
+---
+
+<Layout title="Stories — Tribe Collective" description="Read interviews, city guides, festival notes, and recaps from the Tribe Collective community.">
+  <Hero
+    eyebrow="Ideas from the community"
+    title="Stories"
+    description="Interviews, guides, festival notes, and recaps from the people and places shaping creative culture."
+    index="05"
+  />
+
+  <FilterBar filters={categories} />
+
+  <section class="section section-dark">
+    <div class="container">
+      <SectionHeader
+        eyebrow="Featured story"
+        title="Room for the unfinished"
+        copy="Why creative cities need experimentation, affordable space, and cultures that grow from the ground up."
+      />
+      <ArticleCard article={articles[0]} featured={true} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <SectionHeader eyebrow="Latest" title="More stories" />
+      <div class="grid grid-3">
+        {articles.slice(1).map(article => <ArticleCard article={article} />)}
+      </div>
+    </div>
+  </section>
+
+  <NewsletterSignup />
+</Layout>

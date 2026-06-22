@@ -1,6 +1,71 @@
 ---
-import Layout from '../layouts/Layout.astro'; import Hero from '../components/Hero.astro'; import SectionHeader from '../components/SectionHeader.astro'; import NewsletterSignup from '../components/NewsletterSignup.astro';
-const practical=[['Dates','12–20 October 2026','Events run daily across six city districts.'],['Location','Citywide','Start at the Festival Hub in Forum Square or explore district by district.'],['Getting around','Walk, cycle, tram','Most venues cluster within a 15-minute walk. Festival maps mark step-free routes.'],['Tickets & access','Mostly free','Some workshops and talks require advance booking. Full access details are listed per event.']];
-const faqs=[['Do I need a festival pass?','No. Most events are free and open. Ticketed or capacity-limited sessions will be clearly marked in the programme.'],['Where should I start?','The Festival Hub in Forum Square is a useful starting point, with printed maps, daily recommendations, and support from our team.'],['Is the festival accessible?','We ask every venue to provide clear access information. Use the accessibility filter in the programme or contact us for help planning your visit.'],['Can I bring children?','Many events are family friendly. Individual event pages will note age guidance and family facilities.']];
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import CTASection from '../components/CTASection.astro';
+
+const practical = [
+  ['Dates & location', '12–20 October 2026', 'Events run daily across six districts, with the Festival Hub at Forum Square.'],
+  ['Access', 'Plan with confidence', 'Venue pages will list step-free access, seating, hearing support, and quiet-space information.'],
+  ['Getting around', 'Walk, cycle, tram', 'Most venues cluster within a 15-minute walk. Festival maps mark accessible routes.'],
+  ['Tickets & registration', 'Mostly free', 'Some workshops and talks require advance registration. Details will appear in the programme.'],
+];
+
+const faqs = [
+  ['Do I need a festival pass?', 'No. Most events are free and open. Ticketed or capacity-limited sessions will be clearly marked in the programme.'],
+  ['Where should I start?', 'The Festival Hub in Forum Square offers printed maps, daily recommendations, and support from our team.'],
+  ['Is the festival accessible?', 'We ask every venue to provide clear access information. Contact us if you would like help planning your visit.'],
+  ['Can I bring children?', 'Many events are family friendly. Individual event listings will note age guidance and family facilities.'],
+];
 ---
-<Layout title="Visit — Tribe Collective"><Hero eyebrow="Plan your festival" title="Visit" description="Everything you need to make the most of Tribe Collective—from dates and directions to access information." index="07" /><section class="section"><div class="container"><SectionHeader eyebrow="At a glance" title="Visitor information" /><div class="info-list">{practical.map((item,i)=><article class="info-item"><span class="info-number">0{i+1}</span><div><h3 class="info-title">{item[0]}</h3><strong>{item[1]}</strong></div><p class="info-copy">{item[2]}</p></article>)}</div></div></section><section class="section section-green"><div class="container"><SectionHeader eyebrow="Move through the city" title="Getting around" copy="Leave the car behind where you can. Festival venues are connected by walking routes, protected cycle lanes, and frequent public transport."/><div class="map-placeholder"><div class="map-marker"><span>Travel map</span></div></div></div></section><section class="section"><div class="container faq"><SectionHeader eyebrow="Good to know" title="Frequently asked questions" />{faqs.map(faq=><details><summary>{faq[0]}</summary><p>{faq[1]}</p></details>)}</div></section><NewsletterSignup /></Layout>
+
+<Layout title="Visit — Tribe Collective" description="Plan your visit to Tribe Collective, including dates, access, transport, registration, and FAQs.">
+  <Hero
+    eyebrow="Plan your festival"
+    title="Visit"
+    description="Everything you need to make the most of Tribe Collective—from dates and directions to registration and access."
+    index="04"
+  />
+
+  <section class="section">
+    <div class="container">
+      <SectionHeader eyebrow="At a glance" title="Visitor information" />
+      <div class="info-list">
+        {practical.map((item, index) => (
+          <article class="info-item">
+            <span class="info-number">0{index + 1}</span>
+            <div><h3 class="info-title">{item[0]}</h3><strong>{item[1]}</strong></div>
+            <p class="info-copy">{item[2]}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-green">
+    <div class="container">
+      <SectionHeader
+        eyebrow="Move through the city"
+        title="Getting around"
+        copy="Leave the car behind where you can. Festival venues are connected by walking routes, protected cycle lanes, and frequent public transport."
+        href="/explore"
+        linkLabel="Explore districts"
+      />
+      <div class="map-placeholder"><div class="map-marker"><span>Travel map</span></div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container faq">
+      <SectionHeader eyebrow="Good to know" title="Frequently asked questions" />
+      {faqs.map(faq => <details><summary>{faq[0]}</summary><p>{faq[1]}</p></details>)}
+    </div>
+  </section>
+
+  <CTASection
+    title="Need help planning?"
+    copy="Ask about access, registration, family visits, or anything else that will make your festival experience easier."
+    label="Contact the team"
+    href="/about/#contact"
+  />
+</Layout>

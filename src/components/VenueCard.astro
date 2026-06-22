@@ -3,4 +3,4 @@ import type { Venue } from '../data/venues';
 interface Props { venue: Venue; }
 const { venue } = Astro.props;
 ---
-<article class="card"><div class="media" style={`--tone:${venue.color}`}><span class="media-label tag">{venue.type}</span></div><div class="card-body"><div class="card-meta"><span>{venue.district}</span><span>{venue.address}</span></div><h3 class="card-title">{venue.name}</h3><p class="card-copy">{venue.description}</p></div></article>
+<article class="card" transition:name={`venue-${venue.slug}`}><div class="media" style={`--tone:${venue.color}`}><span class="media-label tag">{venue.type}</span></div><div class="card-body"><div class="card-meta"><span>{venue.district}</span><span>{venue.address}</span></div><h3 class="card-title">{venue.name}</h3><p class="card-copy">{venue.description}</p></div></article>

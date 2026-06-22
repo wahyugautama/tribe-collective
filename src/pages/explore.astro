@@ -1,0 +1,109 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import DistrictCard from '../components/DistrictCard.astro';
+import VenueCard from '../components/VenueCard.astro';
+import CTASection from '../components/CTASection.astro';
+import { districts } from '../data/districts';
+import { venues } from '../data/venues';
+
+const routes = [
+  { title: 'The Material Trail', copy: 'Riverside → East Works · 5 stops · Half day' },
+  { title: 'Independent City', copy: 'Old Town → Market Mile · 7 stops · Full day' },
+  { title: 'After Dark', copy: 'Central → East Works · 4 stops · Evening' },
+];
+
+const dayPlans = [
+  ['Morning', 'Begin with open studios and a slow walk through Old Town.'],
+  ['Afternoon', 'Cross to Riverside for the headline exhibition and a workshop.'],
+  ['Evening', 'Finish in East Works with food, installations, and live performance.'],
+];
+---
+
+<Layout title="Explore — Tribe Collective" description="Explore Tribe Collective by district, venue, route, and neighbourhood.">
+  <Hero
+    eyebrow="Find your way"
+    title="Explore"
+    description="Six creative districts, dozens of venues, and many ways through the city. Follow a route or make your own."
+    index="02"
+  />
+
+  <section class="section section-green">
+    <div class="container">
+      <SectionHeader
+        eyebrow="Explore by neighbourhood"
+        title="Creative districts"
+        copy="Each district has its own mix of spaces, communities, and festival energy."
+      />
+      <div class="grid grid-3">
+        {districts.map(district => <DistrictCard district={district} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <SectionHeader
+        eyebrow="Places with purpose"
+        title="Venue highlights"
+        copy="Landmark institutions, independent galleries, workshops, courtyards, and unexpected spaces."
+      />
+      <div class="grid grid-3">
+        {venues.slice(0, 6).map(venue => <VenueCard venue={venue} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-compact">
+    <div class="container">
+      <SectionHeader
+        eyebrow="Across the city"
+        title="Festival map"
+        copy="The interactive map will connect events, venues, accessible routes, and public transport."
+      />
+      <div class="map-placeholder"><div class="map-marker"><span>City map<br />coming soon</span></div></div>
+    </div>
+  </section>
+
+  <section class="section section-dark">
+    <div class="container">
+      <SectionHeader eyebrow="Curated journeys" title="Suggested routes" />
+      <div class="info-list">
+        {routes.map((route, index) => (
+          <article class="info-item">
+            <span class="info-number">0{index + 1}</span>
+            <h3 class="info-title">{route.title}</h3>
+            <p class="info-copy">{route.copy}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <SectionHeader
+        eyebrow="A simple itinerary"
+        title="Plan your day"
+        copy="Leave room for discovery, but use these three moments to give your visit an easy rhythm."
+      />
+      <div class="grid grid-3">
+        {dayPlans.map((plan, index) => (
+          <article class="feature-card">
+            <span class="eyebrow">0{index + 1}</span>
+            <h3 class="card-title">{plan[0]}</h3>
+            <p class="card-copy">{plan[1]}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CTASection
+    title="Turn places into a programme."
+    copy="Once you know where you want to go, build your route around the events happening nearby."
+    label="View programme"
+    href="/programme"
+  />
+</Layout>

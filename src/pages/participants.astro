@@ -1,0 +1,86 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import FilterBar from '../components/FilterBar.astro';
+import ParticipantCard from '../components/ParticipantCard.astro';
+import SpeakerCard from '../components/SpeakerCard.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import CTASection from '../components/CTASection.astro';
+import { exhibitors } from '../data/exhibitors';
+import { speakers } from '../data/speakers';
+import { partners } from '../data/partners';
+
+const participantTypes = ['Designers', 'Studios', 'Galleries', 'Brands', 'Makers', 'Speakers'];
+---
+
+<Layout title="Participants — Tribe Collective" description="Meet the designers, studios, galleries, brands, makers, and speakers taking part in Tribe Collective.">
+  <Hero
+    eyebrow="The creative community"
+    title="Participants"
+    description="Meet the independent practices, established names, emerging voices, and collective minds bringing Tribe Collective to life."
+    index="03"
+  />
+
+  <FilterBar filters={['Participant type', 'Discipline', 'District']} />
+
+  <section class="section-compact">
+    <div class="container">
+      <SectionHeader
+        eyebrow="Many ways to take part"
+        title="A citywide collective"
+        copy="The festival connects people working across disciplines, scales, and neighbourhoods."
+      />
+      <div class="tag-row">
+        {participantTypes.map(type => <span class="tag">{type}</span>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <SectionHeader eyebrow="Practices & places" title="Featured participants" />
+      <div class="grid grid-3">
+        {exhibitors.map(participant => <ParticipantCard participant={participant} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-dark">
+    <div class="container">
+      <SectionHeader
+        eyebrow="Ideas in exchange"
+        title="Featured speakers"
+        copy="Artists, researchers, designers, and civic thinkers sharing practical knowledge and new perspectives."
+      />
+      <div class="grid grid-4">
+        {speakers.map(speaker => <SpeakerCard speaker={speaker} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <SectionHeader
+        eyebrow="Made possible together"
+        title="Partner preview"
+        copy="Public, creative, media, and district partners support the platform and its communities."
+        href="/about/#partners"
+        linkLabel="Meet our partners"
+      />
+      <div class="logo-grid">
+        {partners.slice(0, 4).map(partner => (
+          <a class="logo-cell" href={partner.url}>
+            <div><strong>{partner.name}</strong><p class="card-copy">{partner.category}</p></div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CTASection
+    title="Join the collective."
+    copy="We welcome designers, studios, galleries, brands, makers, speakers, and cultural organisations with something meaningful to share."
+    label="Apply to take part"
+    href="/about/#contact"
+  />
+</Layout>

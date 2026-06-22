@@ -1,31 +1,114 @@
 ---
 const links = [
-  ['Programme', '/programme'], ['Exhibitors', '/exhibitors'], ['Districts', '/districts'],
-  ['Venues', '/venues'], ['Talks & Workshops', '/talks-workshops'], ['Journal', '/journal'],
-  ['Visit', '/visit'], ['About', '/about'], ['Partners', '/partners'], ['Contact', '/contact'],
+  ['Programme', '/programme'],
+  ['Explore', '/explore'],
+  ['Participants', '/participants'],
+  ['Visit', '/visit'],
+  ['Stories', '/stories'],
+  ['About', '/about'],
 ];
+
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 ---
 
-<header class="site-header">
-  <nav class="site-nav" aria-label="Main navigation">
-    <a class="nav-logo" href="/" aria-label="Tribe Collective home">Tribe<br /><span>Collective</span></a>
-    <div class="nav-links" id="nav-links">
-      {links.map(([label, href]) => <a class="nav-link" href={href} aria-current={path === href ? 'page' : undefined}>{label}</a>)}
-    </div>
-    <a class="nav-ticket" href="/visit">Plan your visit ↗</a>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
-  </nav>
+<header class="site-header" data-site-header transition:persist="site-header">
+  <div class="site-nav">
+    <a class="nav-logo" href="/" aria-label="Tribe Collective home">
+      Tribe<br /><span>Collective</span>
+    </a>
+
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="site-menu"
+      data-menu-toggle
+    >
+      <span class="menu-toggle-icon" aria-hidden="true"></span>
+      <span data-menu-toggle-label>Menu</span>
+    </button>
+  </div>
 </header>
 
+<nav
+  class="menu-overlay"
+  id="site-menu"
+  aria-label="Main navigation"
+  aria-hidden="true"
+  data-menu-overlay
+  inert
+  transition:persist="site-menu"
+>
+  <div class="menu-overlay-inner">
+    <div class="menu-overlay-meta">
+      <p class="menu-overlay-kicker">Tribe Collective 2026</p>
+      <p class="menu-overlay-detail">12–20 October<br />Across the city</p>
+      <div class="menu-overlay-socials">
+        <a href="#">Instagram ↗</a>
+        <a href="#">LinkedIn ↗</a>
+      </div>
+    </div>
+
+    <ol class="menu-overlay-links">
+      {
+        links.map(([label, href], index) => (
+          <li>
+            <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+            <a class="menu-overlay-link" href={href} aria-current={path === href ? 'page' : undefined}>
+              {label}
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</nav>
+
 <script>
-  const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
-  const links = document.querySelector('.nav-links');
+  const header = document.querySelector<HTMLElement>('[data-site-header]');
+  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const label = document.querySelector<HTMLElement>('[data-menu-toggle-label]');
+  const overlay = document.querySelector<HTMLElement>('[data-menu-overlay]');
+  const menuLinks = overlay?.querySelectorAll<HTMLAnchorElement>('.menu-overlay-link');
+
+  const setMenuState = (isOpen: boolean, returnFocus = false) => {
+    overlay?.classList.toggle('is-open', isOpen);
+    document.body.classList.toggle('menu-open', isOpen);
+    header?.classList.toggle('menu-is-open', isOpen);
+    toggle?.setAttribute('aria-expanded', String(isOpen));
+    overlay?.setAttribute('aria-hidden', String(!isOpen));
+
+    if (overlay) overlay.inert = !isOpen;
+    if (label) label.textContent = isOpen ? 'Close' : 'Menu';
+    if (returnFocus) toggle?.focus();
+  };
+
+  const syncNavigation = () => {
+    const currentPath = window.location.pathname.replace(/\/$/, '') || '/';
+
+    menuLinks?.forEach((link) => {
+      const linkPath = new URL(link.href).pathname.replace(/\/$/, '') || '/';
+      if (linkPath === currentPath) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    });
+
+    setMenuState(false);
+  };
+
   toggle?.addEventListener('click', () => {
-    const open = toggle.getAttribute('aria-expanded') === 'true';
-    toggle.setAttribute('aria-expanded', String(!open));
-    toggle.textContent = open ? 'Menu' : 'Close';
-    links?.classList.toggle('is-open', !open);
-    document.body.classList.toggle('menu-open', !open);
+    const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+    setMenuState(!isOpen);
   });
+
+  menuLinks?.forEach((link) => {
+    link.addEventListener('click', () => setMenuState(false));
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') {
+      setMenuState(false, true);
+    }
+  });
+
+  document.addEventListener('astro:page-load', syncNavigation);
 </script>

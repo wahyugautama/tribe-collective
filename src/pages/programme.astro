@@ -1,4 +1,93 @@
 ---
-import Layout from '../layouts/Layout.astro'; import Hero from '../components/Hero.astro'; import FilterBar from '../components/FilterBar.astro'; import EventCard from '../components/EventCard.astro'; import CTASection from '../components/CTASection.astro'; import { events } from '../data/events';
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import FilterBar from '../components/FilterBar.astro';
+import EventCard from '../components/EventCard.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import CTASection from '../components/CTASection.astro';
+import { events } from '../data/events';
+
+const categories = ['Exhibitions', 'Talks', 'Workshops', 'Installations', 'Open Houses', 'Gatherings'];
+const schedule = [
+  { time: '10:00', title: 'Material Futures opens', meta: 'Foundry Hall · Riverside', type: 'Exhibition' },
+  { time: '12:30', title: 'Making With Waste', meta: 'Assembly Rooms · North Quarter', type: 'Workshop' },
+  { time: '15:00', title: 'Independent practice, shared futures', meta: 'Civic Theatre · Central', type: 'Talk' },
+  { time: '18:30', title: 'Neighbourhood Table', meta: 'Market Courtyard · Market Mile', type: 'Gathering' },
+];
 ---
-<Layout title="Programme — Tribe Collective" description="Explore the full Tribe Collective festival programme."><Hero eyebrow="What's on" title="Programme" description="Build your festival journey from exhibitions, talks, workshops, installations, open houses, and gatherings across the city." index="01" /><FilterBar filters={['Date','Category','District','Venue']} /><section class="section"><div class="container grid grid-3">{events.map(event => <EventCard event={event} />)}</div></section><CTASection title="Bring an idea to the city." copy="Have an exhibition, workshop, talk, or gathering that belongs in the festival?" label="Submit an event" href="/contact" /></Layout>
+
+<Layout title="Programme — Tribe Collective" description="Explore exhibitions, talks, workshops, installations, open houses, and gatherings across Tribe Collective.">
+  <Hero
+    eyebrow="What's happening"
+    title="Programme"
+    description="Build your festival journey from exhibitions, talks, workshops, installations, open houses, and gatherings across the city."
+    index="01"
+  />
+
+  <FilterBar filters={['Date', 'Category', 'District', 'Venue']} />
+
+  <section class="section">
+    <div class="container">
+      <SectionHeader
+        eyebrow="Choose your way in"
+        title="Six programme strands"
+        copy="Move between disciplines or follow one kind of experience throughout the festival."
+      />
+      <div class="tag-row">
+        {categories.map(category => <span class="tag">{category}</span>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-dark">
+    <div class="container">
+      <SectionHeader
+        eyebrow="Festival highlights"
+        title="Featured events"
+        copy="A focused selection of exhibitions, sessions, and gatherings shaping this year’s edition."
+      />
+      <div class="grid grid-3">
+        {events.slice(0, 3).map((event, index) => <EventCard event={event} featured={index === 0} transitionPrefix="featured-" />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <SectionHeader eyebrow="All events" title="Full programme" />
+      <div class="grid grid-3">
+        {events.map(event => <EventCard event={event} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-compact">
+    <div class="container">
+      <SectionHeader
+        eyebrow="One day at Tribe"
+        title="Schedule highlight"
+        copy="A sample day moving from morning exhibitions to evening conversations."
+      />
+      <div>
+        {schedule.map(item => (
+          <article class="schedule-item">
+            <span class="schedule-time">{item.time}</span>
+            <div>
+              <h3 class="schedule-title">{item.title}</h3>
+              <p class="schedule-meta">{item.meta}</p>
+            </div>
+            <span class="tag">{item.type}</span>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CTASection
+    id="submit"
+    title="Bring an idea to the city."
+    copy="Have an exhibition, workshop, talk, installation, open house, or gathering that belongs in the festival?"
+    label="Submit an event"
+    href="/about/#contact"
+  />
+</Layout>

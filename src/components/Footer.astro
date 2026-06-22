@@ -1,35 +1,51 @@
 ---
 const year = new Date().getFullYear();
 ---
-<footer class="site-footer">
+
+<footer class="site-footer" transition:persist="site-footer">
   <div class="container">
     <div class="footer-top">
       <div class="footer-brand">
         <a class="footer-logo" href="/">Tribe<br />Collective</a>
         <p class="footer-copy">A citywide creative festival connecting the people, places, and ideas shaping our culture.</p>
       </div>
+
       <div>
         <p class="footer-heading">Explore</p>
         <div class="footer-links">
-          <a class="footer-link" href="/programme">Programme</a><a class="footer-link" href="/exhibitors">Exhibitors</a>
-          <a class="footer-link" href="/districts">Districts</a><a class="footer-link" href="/venues">Venues</a>
-          <a class="footer-link" href="/journal">Journal</a>
+          <a class="footer-link" href="/programme">Programme</a>
+          <a class="footer-link" href="/explore">Explore</a>
+          <a class="footer-link" href="/participants">Participants</a>
+          <a class="footer-link" href="/visit">Visit</a>
+          <a class="footer-link" href="/stories">Stories</a>
+          <a class="footer-link" href="/about">About</a>
         </div>
       </div>
+
       <div>
-        <p class="footer-heading">Connect</p>
+        <p class="footer-heading">Take part</p>
         <div class="footer-links">
-          <a class="footer-link" href="/about">About</a><a class="footer-link" href="/partners">Partners</a>
-          <a class="footer-link" href="/contact">Contact</a><a class="footer-link" href="#">Instagram ↗</a>
-          <a class="footer-link" href="#">LinkedIn ↗</a>
+          <a class="footer-link" href="/programme/#submit">Submit an Event</a>
+          <a class="footer-link" href="/about/#partners">Become a Partner</a>
+          <a class="footer-link" href="/about/#press">Press</a>
+          <a class="footer-link" href="/about/#contact">Contact</a>
+          <a class="footer-link" href="#">Instagram ↗</a>
         </div>
       </div>
-      <div class="footer-newsletter">
-        <p class="footer-heading">Get festival updates</p>
+
+      <div class="footer-newsletter" id="newsletter">
+        <p class="footer-heading">Newsletter</p>
         <p class="footer-copy">Programme drops, city guides, and stories from the community.</p>
-        <form class="footer-form"><input class="footer-input" type="email" placeholder="Your email address" aria-label="Email address" /><button class="footer-submit" type="submit">Join ↗</button></form>
+        <form class="footer-form">
+          <input class="footer-input" type="email" placeholder="Your email address" aria-label="Email address" />
+          <button class="footer-submit" type="submit">Join ↗</button>
+        </form>
       </div>
     </div>
-    <div class="footer-bottom"><span>© {year} Tribe Collective</span><span>Made for the creative community</span></div>
+
+    <div class="footer-bottom">
+      <span>© {year} Tribe Collective</span>
+      <span>Made for the creative community</span>
+    </div>
   </div>
 </footer>

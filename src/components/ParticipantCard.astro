@@ -1,0 +1,23 @@
+---
+import type { Exhibitor } from '../data/exhibitors';
+
+interface Props {
+  participant: Exhibitor;
+}
+
+const { participant } = Astro.props;
+---
+
+<article class="card" transition:name={`participant-${participant.slug}`}>
+  <div class="media" style={`--tone:${participant.color}`}>
+    <span class="media-label tag">{participant.discipline}</span>
+  </div>
+  <div class="card-body">
+    <div class="card-meta">
+      <span>{participant.district}</span>
+      <span>{participant.venueType}</span>
+    </div>
+    <h3 class="card-title">{participant.name}</h3>
+    <p class="card-copy">{participant.description}</p>
+  </div>
+</article>
