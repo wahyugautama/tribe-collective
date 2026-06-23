@@ -8,7 +8,7 @@ interface Props {
 const { participant } = Astro.props;
 ---
 
-<article class="card" transition:name={`participant-${participant.slug}`}>
+<article class="card">
   <div class="media" style={`--tone:${participant.color}`}>
     <span class="media-label tag">{participant.discipline}</span>
   </div>

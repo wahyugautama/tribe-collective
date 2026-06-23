@@ -47,7 +47,7 @@ const schedule = [
         copy="A focused selection of exhibitions, sessions, and gatherings shaping this year’s edition."
       />
       <div class="grid grid-3">
-        {events.slice(0, 3).map((event, index) => <EventCard event={event} featured={index === 0} transitionPrefix="featured-" />)}
+        {events.slice(0, 3).map((event, index) => <EventCard event={event} featured={index === 0} />)}
       </div>
     </div>
   </section>

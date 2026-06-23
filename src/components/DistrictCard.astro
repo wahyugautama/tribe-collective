@@ -3,4 +3,4 @@ import type { District } from '../data/districts';
 interface Props { district: District; }
 const { district } = Astro.props;
 ---
-<article class="district-card" style={`--tone:${district.color}`} transition:name={`district-${district.slug}`}><span class="district-number">{district.number}</span><div class="district-content"><span class="tag">{district.eventCount} events</span><h3 class="district-title">{district.name}</h3><p class="district-copy">{district.description}</p></div></article>
+<article class="district-card" style={`--tone:${district.color}`}><span class="district-number">{district.number}</span><div class="district-content"><span class="tag">{district.eventCount} events</span><h3 class="district-title">{district.name}</h3><p class="district-copy">{district.description}</p></div></article>

@@ -11,7 +11,7 @@ const links = [
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 ---
 
-<header class="site-header" data-site-header transition:persist="site-header">
+<header class="site-header" data-site-header>
   <div class="site-nav">
     <a class="nav-logo" href="/" aria-label="Tribe Collective home">
       Tribe<br /><span>Collective</span>
@@ -37,7 +37,6 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
   aria-hidden="true"
   data-menu-overlay
   inert
-  transition:persist="site-menu"
 >
   <div class="menu-overlay-inner">
     <div class="menu-overlay-meta">
@@ -110,5 +109,6 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
     }
   });
 
-  document.addEventListener('astro:page-load', syncNavigation);
+  document.addEventListener('tribe:page-ready', syncNavigation);
+  syncNavigation();
 </script>

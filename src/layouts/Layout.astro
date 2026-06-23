@@ -2,7 +2,6 @@
 import '../styles/main.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { ClientRouter } from 'astro:transitions';
 
 interface Props {
   title?: string;
@@ -13,6 +12,8 @@ const {
   title = 'Tribe Collective — Citywide Creative Festival',
   description = 'A citywide celebration of design, art, making, and the people shaping culture.',
 } = Astro.props;
+
+const namespace = Astro.url.pathname.replace(/^\/|\/$/g, '').replaceAll('/', '-') || 'home';
 ---
 
 <!doctype html>
@@ -25,11 +26,13 @@ const {
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
-    <ClientRouter />
   </head>
   <body>
-    <Header />
-    <main transition:name="page" transition:animate="fade"><slot /></main>
-    <Footer />
+    <div data-barba="wrapper">
+      <Header />
+      <main data-barba="container" data-barba-namespace={namespace}><slot /></main>
+      <Footer />
+    </div>
+    <script src="../scripts/barba.ts"></script>
   </body>
 </html>
