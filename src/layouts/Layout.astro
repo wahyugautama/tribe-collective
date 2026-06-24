@@ -13,7 +13,6 @@ const {
   description = 'A citywide celebration of design, art, making, and the people shaping culture.',
 } = Astro.props;
 
-const namespace = Astro.url.pathname.replace(/^\/|\/$/g, '').replaceAll('/', '-') || 'home';
 ---
 
 <!doctype html>
@@ -28,11 +27,11 @@ const namespace = Astro.url.pathname.replace(/^\/|\/$/g, '').replaceAll('/', '-'
     <title>{title}</title>
   </head>
   <body>
-    <div data-barba="wrapper">
+    <div>
       <Header />
-      <main data-barba="container" data-barba-namespace={namespace}><slot /></main>
+      <main><slot /></main>
       <Footer />
     </div>
-    <script src="../scripts/barba.ts"></script>
+    <script src="../scripts/scroll-animations.ts"></script>
   </body>
 </html>

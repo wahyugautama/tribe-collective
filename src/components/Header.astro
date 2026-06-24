@@ -82,18 +82,6 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
     if (returnFocus) toggle?.focus();
   };
 
-  const syncNavigation = () => {
-    const currentPath = window.location.pathname.replace(/\/$/, '') || '/';
-
-    menuLinks?.forEach((link) => {
-      const linkPath = new URL(link.href).pathname.replace(/\/$/, '') || '/';
-      if (linkPath === currentPath) link.setAttribute('aria-current', 'page');
-      else link.removeAttribute('aria-current');
-    });
-
-    setMenuState(false);
-  };
-
   toggle?.addEventListener('click', () => {
     const isOpen = toggle.getAttribute('aria-expanded') === 'true';
     setMenuState(!isOpen);
@@ -108,7 +96,4 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
       setMenuState(false, true);
     }
   });
-
-  document.addEventListener('tribe:page-ready', syncNavigation);
-  syncNavigation();
 </script>
