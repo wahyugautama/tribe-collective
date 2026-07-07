@@ -4,7 +4,7 @@ const { eyebrow = 'Tribe Collective', title, description, index } = Astro.props;
 ---
 <section class="page-hero">
   <div class="container page-hero-grid">
-    <div><span class="eyebrow">{eyebrow}</span><h1 class="display">{title}</h1><p class="lead">{description}</p></div>
-    {index && <div class="page-index" aria-hidden="true">{index}</div>}
+    <div><span class="eyebrow">{eyebrow}</span><h1 class="display js-title">{title}</h1><p class="lead js-reveal">{description}</p></div>
+    {index && <div class="page-index js-reveal" aria-hidden="true">{index}</div>}
   </div>
 </section>

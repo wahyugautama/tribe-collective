@@ -6,11 +6,13 @@ import Footer from '../components/Footer.astro';
 interface Props {
   title?: string;
   description?: string;
+  namespace?: string;
 }
 
 const {
   title = 'Tribe Collective — Citywide Creative Festival',
   description = 'A citywide celebration of design, art, making, and the people shaping culture.',
+  namespace = Astro.url.pathname.replace(/^\/|\/$/g, '') || 'home',
 } = Astro.props;
 
 ---
@@ -27,11 +29,13 @@ const {
     <title>{title}</title>
   </head>
   <body>
-    <div>
+    <div class="barba-wrapper" data-barba="wrapper">
       <Header />
-      <main><slot /></main>
+      <div class="page-shell" data-barba="container" data-barba-namespace={namespace}>
+        <main><slot /></main>
+      </div>
       <Footer />
     </div>
-    <script src="../scripts/scroll-animations.ts"></script>
+    <script src="../scripts/transitions.ts"></script>
   </body>
 </html>

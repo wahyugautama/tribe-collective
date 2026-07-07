@@ -3,6 +3,6 @@ interface Props { eyebrow?: string; title: string; copy?: string; href?: string;
 const { eyebrow, title, copy, href, linkLabel = 'View all' } = Astro.props;
 ---
 <div class="section-header">
-  <div>{eyebrow && <span class="eyebrow">{eyebrow}</span>}<h2 class="section-heading">{title}</h2>{copy && <p class="section-copy">{copy}</p>}</div>
+  <div>{eyebrow && <span class="eyebrow">{eyebrow}</span>}<h2 class="section-heading js-reveal">{title}</h2>{copy && <p class="section-copy">{copy}</p>}</div>
   {href && <a class="text-link" href={href}>{linkLabel} ↗</a>}
 </div>

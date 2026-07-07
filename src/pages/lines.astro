@@ -1,0 +1,34 @@
+---
+import LinesScene from '../components/LinesScene';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content="An interactive sculpture of six luminous lines." />
+    <title>Luminous Lines</title>
+  </head>
+  <body>
+    <main aria-label="Interactive luminous lines scene">
+      <LinesScene client:load />
+    </main>
+  </body>
+</html>
+
+<style>
+  :global(html),
+  :global(body) {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    background: #05060a;
+  }
+
+  main {
+    width: 100vw;
+    height: 100dvh;
+  }
+</style>

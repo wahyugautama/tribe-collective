@@ -28,6 +28,27 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 body.menu-open { overflow: hidden; }
+body.is-transitioning {
+  cursor: wait;
+  overflow-x: clip;
+}
+body.is-transitioning a { pointer-events: none; }
+.barba-wrapper {
+  position: relative;
+  overflow-x: clip;
+  background: var(--color-bg);
+}
+.page-shell {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  background: var(--color-bg);
+  overflow: clip;
+  transform-origin: 50% 18%;
+}
+[data-barba="container"] {
+  will-change: clip-path, opacity, transform;
+}
 main { padding-top: var(--header-height); }
 section[id], footer[id] { scroll-margin-top: var(--header-height); }
 img { display: block; max-width: 100%; }
